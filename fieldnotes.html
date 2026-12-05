@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Isaac Lee">
+  <meta name="description" content="FieldNotes was a class project about how EMS crews could capture information during a call and review it before a patient handoff. I chose the components, drew the circuit, and wired the recorder.">
+  <title>FieldNotes | Isaac Lee</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="navbar-brand" href="index.html">Isaac Lee</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="projects.html" aria-current="location">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <article class="case wrap">
+      <header class="case-head">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span aria-current="page">FieldNotes</span></nav>
+        <h1>Wiring a recorder for EMS handoffs</h1>
+        <p class="intro-copy">FieldNotes was a class project about how EMS crews could capture information during a call and review it before a patient handoff. I chose the components, drew the circuit, and wired the recorder.</p>
+        <dl class="case-facts">
+      <div><dt>My role</dt><dd>Hardware design, wiring, and prototyping</dd></div>
+      <div><dt>Context</dt><dd>UC Irvine · Informatics 148</dd></div>
+      <div><dt>Outcome</dt><dd>Breadboard prototype and circuit schematic</dd></div>
+    </dl>
+      </header>
+      <figure class="annotated figure-fieldnotes">
+      <div class="picture-mat">
+        <div class="picture">
+          <img src="assets/images/fieldnotes-recorder.webp" alt="Breadboard with a blue push button at the top left, a red recording light at the top right, and a microSD module at the lower left.">
+          <span class="pin" aria-hidden="true" style="--x:42%;--y:19%">1</span>
+          <span class="pin" aria-hidden="true" style="--x:74%;--y:22%">2</span>
+          <span class="pin" aria-hidden="true" style="--x:15%;--y:72%">3</span>
+        </div>
+      </div>
+      <figcaption>
+        <p>My breadboard prototype, with the ESP32-S3 in the center.</p>
+        <ol class="image-key">
+          <li>The physical button provides a way to start or stop a recording.</li>
+          <li>The red LED is the recording indicator in the prototype design.</li>
+          <li>The microSD board holds the card where the recorder is designed to save audio.</li>
+        </ol>
+      </figcaption>
+    </figure>
+      <div class="case-story">
+        <section>
+          <h2>From a schematic to a breadboard</h2>
+          <p>I selected the parts, drew the circuit in EasyEDA, and wired the microphone, microSD module, button, and LED to the ESP32-S3. The button and LED gave us a way to show how someone could operate the recorder without looking at a phone.</p>
+          <p>Local storage was important to the concept. The firmware is written to start a recording on a button press, turn on the LED, and save the audio as a WAV file on the card. A later connection can be used to retrieve the file.</p>
+          <figure class="supporting-figure">
+            <a class="figure-link" href="assets/images/fieldnotes-circuit.png" aria-labelledby="schematic-link">
+              <img src="assets/images/fieldnotes-circuit.png" alt="FieldNotes recorder schematic with the ESP32-S3 at the center of the audio, control, and power circuits." loading="lazy">
+              <span id="schematic-link">Enlarge the FieldNotes circuit schematic</span>
+            </a>
+            <figcaption>The microphone sends digital audio to the ESP32-S3, which writes it to the microSD card. A push button controls recording, and an LED indicates when it’s active. The power circuit includes a 3.7-volt battery, a USB-C charging board, a switch, and a voltage booster.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Where the prototype stopped</h2>
+          <p>Our larger concept included a companion app that would turn a recording into notes for a clinician to review. The hands-on work I can show is the recorder and its wiring. The companion app was still planned at the end of the project.</p>
+          <p><a href="https://sites.google.com/uci.edu/fieldnotes/home">View the FieldNotes class project</a></p>
+        </section>
+      </div>
+      <nav class="case-nav" aria-label="More projects"><a href="projects.html">All projects</a><a href="icoi.html">Next case study · ICOI</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Isaac Lee</span>
+      <div><a href="mailto:leeisaac2120@gmail.com">Email</a><a href="https://www.linkedin.com/in/isaacl2120/">LinkedIn</a><a href="https://github.com/isaaclUCI">GitHub</a></div>
+    </div>
+  </footer>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

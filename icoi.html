@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Isaac Lee">
+  <meta name="description" content="Staff at the Islamic Center of Irvine were tracking memberships in Google Sheets. Our five-person capstone team built an admin tool to maintain records, check in members, and track eligibility.">
+  <title>ICOI | Isaac Lee</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="navbar-brand" href="index.html">Isaac Lee</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="projects.html" aria-current="location">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <article class="case wrap">
+      <header class="case-head">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span aria-current="page">ICOI</span></nav>
+        <h1>Managing membership at the Islamic Center of Irvine</h1>
+        <p class="intro-copy">Staff at the Islamic Center of Irvine were tracking memberships in Google Sheets. Our five-person capstone team built an admin tool to maintain records, check in members, and track eligibility.</p>
+        <dl class="case-facts">
+      <div><dt>My role</dt><dd>Database design and integration</dd></div>
+      <div><dt>Timeline</dt><dd>January–June 2026</dd></div>
+      <div><dt>Outcome</dt><dd>Delivered to the sponsor</dd></div>
+    </dl>
+      </header>
+      <figure class="annotated figure-icoi">
+      <div class="picture-mat">
+        <div class="picture">
+          <img src="assets/images/icoi-overview.webp" alt="Dashboard tiles count total, voting, inactive, canceled, and honorary members, as well as individual and family memberships.">
+          <span class="pin" aria-hidden="true" style="--x:39%;--y:28%">1</span>
+          <span class="pin" aria-hidden="true" style="--x:68%;--y:72%">2</span>
+        </div>
+      </div>
+      <figcaption>
+        <p>Dashboard wireframe by Ivy Lee. The figures are sample values from the design.</p>
+        <ol class="image-key">
+          <li>Voting status belongs to an individual member. It depends in part on how long that person has been a member.</li>
+          <li>A family membership groups several people under one household. Each adult still has their own record.</li>
+        </ol>
+        <p><a href="assets/images/icoi-overview.webp">View the full-size ICOI dashboard</a></p>
+      </figcaption>
+    </figure>
+      <div class="case-story">
+        <section>
+          <h2>What happens when a spouse joins later?</h2>
+          <p>I helped translate the center’s bylaws into rules the system could apply. One detail that mattered was the difference between a family’s start date and a person’s start date. A household might have been a member for five years when a spouse joins. If the system used the household date for both adults, the new member could immediately appear eligible to vote.</p>
+          <p>In the database we turned in, each adult has a membership start date. The 12-month voting requirement is calculated from that date. Staff can keep the family together in one record and still see a different status for each adult.</p>
+        </section>
+        <section>
+          <h2>Connecting Ivy’s screens to the database</h2>
+          <p>I designed the PostgreSQL database, moved it to Supabase, and connected my teammates’ React screens to the Spring Boot API. I also implemented the QR-code generator. Ivy and I then wired the codes to member profiles.</p>
+          <p>Ivy designed the wireframes. One decision we worked on together was how far back staff should be able to look when checking recent scans. The date filter in the submitted app lets staff choose today, the last two days, or the last seven days.</p>
+        </section>
+        <section>
+          <h2>What I learned</h2>
+          <p>I had to learn Supabase while we were building the system and get familiar with how the frontend and backend were deployed on Vercel and Railway. A change to a membership rule could affect all three pieces. Talking through a concrete case, like a spouse joining later, helped explain what the records and the screen needed to show.</p>
+          <p>I demonstrated the system at the capstone expo, and our team turned it over to the sponsor.</p>
+        </section>
+      </div>
+      <nav class="case-nav" aria-label="More projects"><a href="projects.html">All projects</a><a href="maroom.html">Next case study · MAROOM</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Isaac Lee</span>
+      <div><a href="mailto:leeisaac2120@gmail.com">Email</a><a href="https://www.linkedin.com/in/isaacl2120/">LinkedIn</a><a href="https://github.com/isaaclUCI">GitHub</a></div>
+    </div>
+  </footer>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
